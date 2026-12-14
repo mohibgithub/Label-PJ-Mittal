@@ -1,0 +1,11 @@
+import type { Config } from '@react-router/dev/config';
+
+export default {
+  ssr: true,
+  buildDirectory: 'dist',
+  subResourceIntegrity: false,
+  future: {
+    v8_middleware: true,
+    unstable_optimizeDeps: true,
+  },
+} satisfies Config;
