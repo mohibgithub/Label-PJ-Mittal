@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { handleShopifyRedirects, handleShopifyRoutes } from '@shopify/hydrogen';
 import {
   Links,
@@ -5,8 +6,14 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
   type LinksFunction,
 } from 'react-router';
+import CartDrawer from '../src/components/CartDrawer/CartDrawer';
+import Footer from '../src/components/Footer/Footer';
+import Header from '../src/components/Header/Header';
+import SearchModal from '../src/components/SearchModal/SearchModal';
+import { StorefrontProvider } from '../src/context/StorefrontContext';
 import {
   cacheContext,
   createRequestStorefrontClient,
@@ -70,6 +77,18 @@ export const middleware: Route.MiddlewareFunction[] = [
   },
 ];
 
+function ScrollManager() {
+  const { pathname, search, hash } = useLocation();
+
+  React.useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [pathname, search, hash]);
+
+  return null;
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -89,5 +108,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <StorefrontProvider>
+      <ScrollManager />
+      <Header />
+      <Outlet />
+      <Footer />
+      <CartDrawer />
+      <SearchModal />
+    </StorefrontProvider>
+  );
 }

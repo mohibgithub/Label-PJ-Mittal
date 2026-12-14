@@ -1,3 +1,4 @@
+import HomePage from '../../src/pages/HomePage/HomePage';
 import type { Route } from './+types/_index';
 
 export function meta(_args: Route.MetaArgs) {
@@ -5,21 +6,20 @@ export function meta(_args: Route.MetaArgs) {
     { title: 'Label PJ Mittal' },
     {
       name: 'description',
-      content: 'Label PJ Mittal storefront — Hydrogen 2026-10 React Router shell.',
+      content:
+        'A runway lookbook where six looks stand in a line into the distance and every drag brings the next one to the front.',
     },
+    { property: 'og:title', content: 'Label PJ Mittal' },
+    {
+      property: 'og:description',
+      content:
+        'A runway lookbook where six looks stand in a line into the distance and every drag brings the next one to the front.',
+    },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
   ];
 }
 
 export default function IndexRoute() {
-  return (
-    <main style={{ padding: '48px 24px', maxWidth: 720, margin: '0 auto' }}>
-      <h1 style={{ fontFamily: 'var(--display)', fontSize: '2rem', marginBottom: 12 }}>
-        Label PJ Mittal
-      </h1>
-      <p style={{ color: 'var(--mid)', lineHeight: 1.6 }}>
-        Hydrogen 2026-10 + React Router v7 + Oxygen Worker setup shell is ready. Existing UI
-        migration from <code>src/</code> is scheduled for the next step.
-      </p>
-    </main>
-  );
+  return <HomePage />;
 }

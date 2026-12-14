@@ -109,8 +109,9 @@ function hydrateSavedIds(): number[] {
 }
 
 export function StorefrontProvider({ children }: { children: React.ReactNode }) {
-  const [lines, setLines] = React.useState<CartLine[]>(hydrateCartLines);
-  const [savedIds, setSavedIds] = React.useState<number[]>(hydrateSavedIds);
+  const [lines, setLines] = React.useState<CartLine[]>([]);
+  const [savedIds, setSavedIds] = React.useState<number[]>([]);
+  const [storageHydrated, setStorageHydrated] = React.useState(false);
   const [activeFilter, setActiveFilter] = React.useState<string>('all');
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const [drawerMode, setDrawerMode] = React.useState<'bag' | 'saved'>('bag');
@@ -126,20 +127,28 @@ export function StorefrontProvider({ children }: { children: React.ReactNode }) 
   const cart = React.useMemo(() => storefrontProvider.buildCart(lines), [lines]);
 
   React.useEffect(() => {
+    setLines(hydrateCartLines());
+    setSavedIds(hydrateSavedIds());
+    setStorageHydrated(true);
+  }, []);
+
+  React.useEffect(() => {
+    if (!storageHydrated) return;
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(lines));
     } catch {
       // ignore storage errors
     }
-  }, [lines]);
+  }, [lines, storageHydrated]);
 
   React.useEffect(() => {
+    if (!storageHydrated) return;
     try {
       localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedIds));
     } catch {
       // ignore storage errors
     }
-  }, [savedIds]);
+  }, [savedIds, storageHydrated]);
 
   const animateBadge = React.useCallback((badge: HTMLSpanElement | null) => {
     if (!badge || !badge.animate) return;

@@ -4,11 +4,11 @@ import { useStorefront } from '../../context/StorefrontContext';
 import { storefrontProvider } from '../../services/storefront/storefront.provider';
 import ProductCard from '../../components/ProductCard/ProductCard';
 
-export default function CollectionPage() {
+export default function CollectionPage({ initialFilter }: { initialFilter?: string }) {
   const { collections } = useStorefront();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const rawFilter = searchParams.get('filter') ?? 'all';
+  const rawFilter = searchParams.get('filter') ?? initialFilter ?? 'all';
   const activeFilter = collections.some((c) => c.handle === rawFilter) ? rawFilter : 'all';
 
   const visibleProducts = React.useMemo(

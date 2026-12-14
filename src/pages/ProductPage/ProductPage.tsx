@@ -6,14 +6,16 @@ import { useStorefront } from '../../context/StorefrontContext';
 import { storefrontProvider } from '../../services/storefront/storefront.provider';
 import ProductCard from '../../components/ProductCard/ProductCard';
 
-export default function ProductPage() {
+export default function ProductPage({ handle }: { handle?: string }) {
   const { products, addToCart, toggleSaved, isSaved, openModal } = useStorefront();
   const location = useLocation();
 
-  const product = React.useMemo(
-    () => storefrontProvider.getProductByParam(location.search),
-    [location.search],
-  );
+  const product = React.useMemo(() => {
+    if (handle && !location.search) {
+      return storefrontProvider.getProductByParam(`?slug=${encodeURIComponent(handle)}`);
+    }
+    return storefrontProvider.getProductByParam(location.search);
+  }, [handle, location.search]);
 
   const sizeImagesMap = React.useMemo(
     () =>

@@ -50,7 +50,7 @@ export default function Footer4({
   phone = "+91 63769 88942",
   email: contactEmail = "labelpjmittal@gmail.com",
   columns,
-  copyright = `© ${new Date().getFullYear()} Label PJ Mittal. All rights reserved.`,
+  copyright = "© 2027 Label PJ Mittal. All rights reserved.",
   onBrandClick,
   onBackToTop,
 }: Footer4Props) {
