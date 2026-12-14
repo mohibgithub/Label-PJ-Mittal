@@ -303,17 +303,33 @@ export default function RunwayHero() {
       s.railSx = e.clientX;
       s.railSt = s.target;
       s.railMoved = 0;
-      rail.setPointerCapture(e.pointerId);
     };
     const onRailMove = (e: PointerEvent) => {
       if (!s.railDown) return;
       const dx = e.clientX - s.railSx;
-      s.railMoved = Math.max(s.railMoved, Math.abs(dx));
-      s.target = s.railSt - dx / ((rail.clientWidth || 1) * 0.75);
+      const absDx = Math.abs(dx);
+      if (absDx >= 6 && !rail.hasPointerCapture(e.pointerId)) {
+        try {
+          rail.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore pointer capture errors for synthetic/touch pointers
+        }
+      }
+      s.railMoved = Math.max(s.railMoved, absDx);
+      if (absDx >= 6) {
+        s.target = s.railSt - dx / ((rail.clientWidth || 1) * 0.75);
+      }
     };
-    const onRailRelease = () => {
+    const onRailRelease = (e: PointerEvent) => {
       if (!s.railDown) return;
       s.railDown = false;
+      if (rail.hasPointerCapture(e.pointerId)) {
+        try {
+          rail.releasePointerCapture(e.pointerId);
+        } catch {
+          // Ignore release errors
+        }
+      }
       s.target = Math.round(s.target);
     };
 
@@ -469,9 +485,16 @@ export default function RunwayHero() {
                 }}
                 className={`card${i % 2 ? ' alt' : ''}`}
                 data-idx={prod.legacyIndex}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navigate(`/product?id=${prod.legacyIndex}`);
+                  }
+                }}
                 onClick={(e) => {
                   if ((e.target as HTMLElement).closest('button')) return;
-                  if (animState.current.railMoved < 6) {
+                  if (animState.current.railMoved < 8) {
                     navigate(`/product?id=${prod.legacyIndex}`);
                   }
                 }}

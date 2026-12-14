@@ -17,7 +17,7 @@ export default function CollectionPage() {
   );
 
   React.useEffect(() => {
-    document.title = 'Runway Wardrobe | Label PJ Mittal';
+    document.title = 'Our Collection | Label PJ Mittal';
   }, []);
 
   const applyFilter = (handle: string) => {
@@ -37,7 +37,7 @@ export default function CollectionPage() {
       </div>
 
       <div className="catalog-page-head">
-        <h1>Runway Wardrobe</h1>
+        <h1>Our Collection</h1>
         <p className="catalog-result-count" id="resultCount" aria-live="polite">
           {visibleProducts.length} {visibleProducts.length === 1 ? 'piece' : 'pieces'}
         </p>

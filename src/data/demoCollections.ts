@@ -66,6 +66,7 @@ export type MegaMenuCategory = {
     links: { label: string; href: string }[];
   }[];
   features: {
+    tag: string;
     title: string;
     image: string;
     href: string;
@@ -78,35 +79,39 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
     label: 'Women',
     columns: [
       {
-        heading: 'Festive',
+        heading: 'Silhouettes',
         links: [
-          { label: 'Sarees', href: '/#collections' },
-          { label: 'Kurtas & Sets', href: '/#collections' },
-          { label: 'Kaftans', href: '/#collections' },
-          { label: 'Fusion Sets', href: '/#collections' },
-          { label: 'Lehengas', href: '/#collections' },
+          { label: 'All Women Pieces', href: '/products' },
+          { label: 'Suits & Sets', href: '/products?filter=look-0' },
+          { label: 'Kurtas & Sets', href: '/products?filter=look-1' },
+          { label: 'Draped Sarees', href: '/products?filter=look-2' },
+          { label: 'Evening Dresses', href: '/products?filter=look-3' },
+          { label: 'Loungewear', href: '/products?filter=look-4' },
         ],
       },
       {
-        heading: 'Pret',
+        heading: 'Occasion Edits',
         links: [
-          { label: 'Dresses', href: '/#collections' },
-          { label: 'Co-ord Sets', href: '/#collections' },
-          { label: 'Kaftans', href: '/#collections' },
+          { label: 'Haldi Looks', href: '/#price-edit' },
+          { label: 'Mehendi Glam', href: '/#price-edit' },
+          { label: 'Cocktail Sarees', href: '/#price-edit' },
+          { label: 'Winter Wonders', href: '/#price-edit' },
+          { label: "Prices You'll Love", href: '/#price-love' },
         ],
       },
       {
-        heading: 'Exclusive Styles',
+        heading: 'Signature Pieces',
         links: [
-          { label: 'New In', href: '/#collections' },
-          { label: 'Ready to Ship', href: '/#collections' },
-          { label: 'Celebrity Spotlight', href: '/#collections' },
+          { label: 'Feather Jacket', href: '/product?id=0' },
+          { label: 'Gold Halter Gown', href: '/product?id=2' },
+          { label: 'Organza Couture Dress', href: '/product?id=3' },
+          { label: 'Shop By Sizes', href: '/#shopBySizes' },
         ],
       },
     ],
     features: [
-      { title: 'Festive Dressing', image: '/hero/looks/look2.webp', href: '/#collections' },
-      { title: 'The New Edit', image: '/hero/looks/look4.webp', href: '/#collections' },
+      { tag: 'Runway Edit', title: 'Gold Halter Gown', image: '/hero/looks/look2.webp', href: '/product?id=2' },
+      { tag: 'New Season', title: 'Blush Billow Set', image: '/hero/looks/look4.webp', href: '/product?id=3' },
     ],
   },
   {
@@ -114,31 +119,27 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
     label: 'Men',
     columns: [
       {
-        heading: 'Festive',
+        heading: 'Festive & Tailored',
         links: [
-          { label: 'Kurtas', href: '/#collections' },
-          { label: 'Bandi Sets', href: '/#collections' },
-          { label: 'Shirts', href: '/#collections' },
+          { label: 'Kurtas & Tunics', href: '/products?filter=look-1' },
+          { label: 'Bandi & Coat Sets', href: '/products?filter=look-0' },
+          { label: 'Tailored Layers', href: '/products' },
+          { label: 'Loungewear', href: '/products?filter=look-4' },
         ],
       },
       {
-        heading: 'Groom',
+        heading: 'Groom & Occasion',
         links: [
-          { label: 'Sherwani Sets', href: '/#collections' },
-          { label: 'Raja Koti Sets', href: '/#collections' },
-        ],
-      },
-      {
-        heading: 'New In',
-        links: [
-          { label: 'Ready to Ship', href: '/#collections' },
-          { label: 'Celebrity Spotlight', href: '/#collections' },
+          { label: 'Wedding Styles', href: '/#price-edit' },
+          { label: 'Haldi & Mehendi', href: '/#price-edit' },
+          { label: 'Custom Tailoring', href: '/#atelier' },
+          { label: 'Kota Flagship Visit', href: '/#atelier' },
         ],
       },
     ],
     features: [
-      { title: 'Festive Looks', image: '/hero/looks/look1.webp', href: '/#collections' },
-      { title: 'New Season', image: '/hero/looks/look5.webp', href: '/#collections' },
+      { tag: 'Signature Line', title: 'Silver Satin Look', image: '/hero/looks/look1.webp', href: '/product?id=1' },
+      { tag: 'Atelier Craft', title: 'Cream Coat Edit', image: '/hero/looks/look5.webp', href: '/products' },
     ],
   },
   {
@@ -146,33 +147,35 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
     label: 'Bridal',
     columns: [
       {
-        heading: 'Bridal',
+        heading: 'Bridal Couture',
         links: [
-          { label: 'Lehengas', href: '/#collections' },
-          { label: 'Sarees', href: '/#collections' },
-          { label: 'Kurta Sets', href: '/#collections' },
-          { label: 'Fusion Sets', href: '/#collections' },
-          { label: 'Gowns', href: '/#collections' },
+          { label: 'Draped Sarees', href: '/products?filter=look-2' },
+          { label: 'Evening Gowns', href: '/products?filter=look-3' },
+          { label: 'Festive Suits', href: '/products?filter=look-0' },
+          { label: 'Plus Size Couture', href: '/products?filter=look-5' },
         ],
       },
       {
-        heading: 'Groom',
+        heading: 'Ceremonies',
         links: [
-          { label: 'Sherwani Sets', href: '/#collections' },
-          { label: 'Raja Koti Sets', href: '/#collections' },
+          { label: 'Haldi Ceremony', href: '/#price-edit' },
+          { label: 'Mehendi Functions', href: '/#price-edit' },
+          { label: 'Cocktail Evenings', href: '/#price-edit' },
+          { label: 'Wedding Reception', href: '/#price-edit' },
         ],
       },
       {
-        heading: 'In Focus',
+        heading: 'Atelier Services',
         links: [
-          { label: 'Celebrity Spotlight', href: '/#collections' },
-          { label: 'The Bridal Edit', href: '/#collections' },
+          { label: 'Inside the Atelier', href: '/#atelier' },
+          { label: 'Shop By Sizes', href: '/#shopBySizes' },
+          { label: 'Full Collection', href: '/products' },
         ],
       },
     ],
     features: [
-      { title: 'Bridal Couture', image: '/hero/looks/look3.webp', href: '/#collections' },
-      { title: 'Wedding Edit', image: '/hero/looks/look6.webp', href: '/#collections' },
+      { tag: 'Bridal Edit', title: 'Sage Organza Look', image: '/hero/looks/look3.webp', href: '/product?id=3' },
+      { tag: 'Couture Look', title: 'Ivory Sculpted Gown', image: '/hero/looks/look6.webp', href: '/products?filter=look-5' },
     ],
   },
   {
@@ -180,18 +183,25 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
     label: 'Jewellery',
     columns: [
       {
-        heading: 'Fine Jewellery',
+        heading: 'Evening Accents',
         links: [
-          { label: 'Cuffs', href: '/#collections' },
-          { label: 'Earrings', href: '/#collections' },
-          { label: 'Neckpieces', href: '/#collections' },
-          { label: 'Rings', href: '/#collections' },
+          { label: 'Pearl Hand Clutch', href: '/product?id=4' },
+          { label: 'Sculpted Gold Belt', href: '/product?id=5' },
+          { label: 'All Accessories', href: '/products' },
+        ],
+      },
+      {
+        heading: 'Curated Styling',
+        links: [
+          { label: 'Bridal & Reception Pairing', href: '/#price-edit' },
+          { label: 'Cocktail Saree Finishing', href: '/#price-edit' },
+          { label: 'Styling Consultation', href: '/#atelier' },
         ],
       },
     ],
     features: [
-      { title: 'The Detail Edit', image: '/hero/items/pearl_clutch.webp', href: '/#collections' },
-      { title: 'Evening Accents', image: '/hero/items/gold_belt.webp', href: '/#collections' },
+      { tag: 'Accessory Edit', title: 'Pearl Hand Clutch', image: '/hero/items/pearl_clutch.webp', href: '/product?id=4' },
+      { tag: 'Detail Piece', title: 'Sculpted Gold Belt', image: '/hero/items/gold_belt.webp', href: '/product?id=5' },
     ],
   },
 ];

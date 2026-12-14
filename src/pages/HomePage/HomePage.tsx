@@ -5,6 +5,8 @@ import PricesYouLove from '../../components/PriceSections/PricesYouLove';
 import BestPriceOffers from '../../components/PriceSections/BestPriceOffers';
 import ProductGrid from '../../components/ProductGrid/ProductGrid';
 import SizeGuideSection from '../../components/SizeGuideSection/SizeGuideSection';
+import AtelierStorySection from '../../components/AtelierStorySection/AtelierStorySection';
+import TrustStripSection from '../../components/TrustStripSection/TrustStripSection';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
@@ -35,6 +37,8 @@ export default function HomePage() {
         <ProductGrid />
         <SizeGuideSection />
       </section>
+      <AtelierStorySection />
+      <TrustStripSection />
     </div>
   );
 }

@@ -171,7 +171,7 @@ export default function SearchModal() {
                   <tbody>
                     {SIZE_GUIDE_ROWS.map((row) => (
                       <tr key={row.size}>
-                        <td style={{ fontFamily: 'var(--mono-wide)', fontSize: 10 }}>{row.size}</td>
+                        <td style={{ fontFamily: 'var(--mono-wide)', fontSize: 12 }}>{row.size}</td>
                         <td>{row.bust}</td>
                         <td>{row.waist}</td>
                         <td>{row.hip}</td>

@@ -1,7 +1,9 @@
 import * as React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useStorefront } from '../../context/StorefrontContext';
 
 export default function CartDrawer() {
+  const navigate = useNavigate();
   const {
     products,
     cart,
@@ -29,6 +31,11 @@ export default function CartDrawer() {
     if (res.status === 'prepared') {
       setOrderNote(res.message);
     }
+  };
+
+  const openProductDetail = (legacyIndex: number) => {
+    closeDrawer();
+    navigate(`/product?id=${legacyIndex}`);
   };
 
   return (
@@ -80,41 +87,59 @@ export default function CartDrawer() {
                 Select any piece from the runway rail or collection grid to begin.
               </div>
             ) : (
-              cart.lines.map((item) => (
-                <div key={item.id} className="bag-row">
-                  <div className="bag-thumb">
-                    {item.image && <img src={item.image} alt="" data-pic="" />}
-                  </div>
-                  <div>
-                    <div className="bag-name">{item.title}</div>
-                    <div className="bag-price">{item.price.formatted}</div>
-                    <div className="qty-ctrl">
+              cart.lines.map((item) => {
+                const matchedProd = products.find(
+                  (p) => p.id === item.productId || p.title === item.title,
+                );
+                const targetIndex = matchedProd?.legacyIndex ?? 0;
+
+                return (
+                  <div key={item.id} className="bag-row">
+                    <button
+                      type="button"
+                      className="bag-thumb bag-thumb-btn"
+                      aria-label={`View ${item.title} details`}
+                      onClick={() => openProductDetail(targetIndex)}
+                    >
+                      {item.image && <img src={item.image} alt={item.title} data-pic="" />}
+                    </button>
+                    <div>
                       <button
                         type="button"
-                        aria-label="Decrease quantity"
-                        onClick={() => updateCartQuantity(item.id, -1)}
+                        className="bag-name bag-name-btn"
+                        onClick={() => openProductDetail(targetIndex)}
                       >
-                        &minus;
+                        {item.title}
                       </button>
-                      <span>{item.quantity}</span>
-                      <button
-                        type="button"
-                        aria-label="Increase quantity"
-                        onClick={() => updateCartQuantity(item.id, 1)}
-                      >
-                        +
-                      </button>
+                      <div className="bag-price">{item.price.formatted}</div>
+                      <div className="qty-ctrl">
+                        <button
+                          type="button"
+                          aria-label="Decrease quantity"
+                          onClick={() => updateCartQuantity(item.id, -1)}
+                        >
+                          &minus;
+                        </button>
+                        <span>{item.quantity}</span>
+                        <button
+                          type="button"
+                          aria-label="Increase quantity"
+                          onClick={() => updateCartQuantity(item.id, 1)}
+                        >
+                          +
+                        </button>
+                      </div>
                     </div>
+                    <button
+                      type="button"
+                      className="bag-rm"
+                      onClick={() => removeCartLine(item.id)}
+                    >
+                      Remove
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    className="bag-rm"
-                    onClick={() => removeCartLine(item.id)}
-                  >
-                    Remove
-                  </button>
-                </div>
-              ))
+                );
+              })
             )
           ) : savedIds.length === 0 ? (
             <div className="drawer-empty">
@@ -127,12 +152,30 @@ export default function CartDrawer() {
               const prod = products.find((p) => p.legacyIndex === idx);
               if (!prod) return null;
               return (
-                <div key={prod.id} className="bag-row">
-                  <div className="bag-thumb">
-                    <img src={prod.featuredImage} alt="" data-pic="" />
-                  </div>
+                <div
+                  key={prod.id}
+                  className="bag-row bag-row-clickable"
+                  onClick={(e) => {
+                    if ((e.target as HTMLElement).closest('button.ink-btn')) return;
+                    openProductDetail(prod.legacyIndex);
+                  }}
+                >
+                  <button
+                    type="button"
+                    className="bag-thumb bag-thumb-btn"
+                    aria-label={`View ${prod.title} details`}
+                    onClick={() => openProductDetail(prod.legacyIndex)}
+                  >
+                    <img src={prod.featuredImage} alt={prod.title} data-pic="" />
+                  </button>
                   <div>
-                    <div className="bag-name">{prod.title}</div>
+                    <button
+                      type="button"
+                      className="bag-name bag-name-btn"
+                      onClick={() => openProductDetail(prod.legacyIndex)}
+                    >
+                      {prod.title}
+                    </button>
                     <div className="bag-price">
                       {prod.price.formatted} &middot; Look {prod.lookNumber}
                     </div>
@@ -141,12 +184,13 @@ export default function CartDrawer() {
                     type="button"
                     className="ink-btn"
                     style={{ padding: '8px 14px' }}
-                    onClick={(e) =>
+                    onClick={(e) => {
+                      e.stopPropagation();
                       addToCart(prod, {
                         sourceEl: e.currentTarget,
                         openBag: true,
-                      })
-                    }
+                      });
+                    }}
                   >
                     Add
                   </button>

@@ -159,15 +159,17 @@ export default function Header() {
 
   const handleHashLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     closeNavigation();
-    if (!href.startsWith('/#')) return;
-    const hashId = href.slice(2);
-    if (location.pathname === '/' || location.pathname === '/index.html') {
-      e.preventDefault();
-      document.getElementById(hashId)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    } else {
-      e.preventDefault();
-      navigate(`/#${hashId}`);
+    e.preventDefault();
+    if (href.startsWith('/#')) {
+      const hashId = href.slice(2);
+      if (location.pathname === '/' || location.pathname === '/index.html') {
+        document.getElementById(hashId)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+      } else {
+        navigate(`/#${hashId}`);
+      }
+      return;
     }
+    navigate(href);
   };
 
   return (
@@ -242,37 +244,58 @@ export default function Header() {
                       if (isDesktop()) scheduleNavClose(cat.id);
                     }}
                   >
-                    <div className="mega-columns">
-                      {cat.columns.map((col) => (
-                        <section key={col.heading} className="mega-group">
-                          <h3>{col.heading}</h3>
-                          <ul>
-                            {col.links.map((lnk) => (
-                              <li key={lnk.label}>
-                                <a
-                                  href={lnk.href}
-                                  onClick={(e) => handleHashLink(e, lnk.href)}
-                                >
-                                  {lnk.label}
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        </section>
-                      ))}
-                    </div>
-                    <div className="mega-feature-grid">
-                      {cat.features.map((feat) => (
-                        <a
-                          key={feat.title}
-                          className="mega-feature"
-                          href={feat.href}
-                          onClick={(e) => handleHashLink(e, feat.href)}
+                    <div className="mega-inner">
+                      <div className="mega-left">
+                        <div
+                          className="mega-columns"
+                          style={{ ['--mega-cols' as string]: cat.columns.length }}
                         >
-                          <img src={feat.image} alt="" loading="lazy" decoding="async" />
-                          <span>{feat.title}</span>
-                        </a>
-                      ))}
+                          {cat.columns.map((col, colIdx) => (
+                            <section key={col.heading} className="mega-group">
+                              <span className="mega-col-num">0{colIdx + 1}</span>
+                              <h3>{col.heading}</h3>
+                              <ul>
+                                {col.links.map((lnk) => (
+                                  <li key={lnk.label}>
+                                    <a
+                                      href={lnk.href}
+                                      onClick={(e) => handleHashLink(e, lnk.href)}
+                                    >
+                                      <span>{lnk.label}</span>
+                                      <span className="mega-link-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </section>
+                          ))}
+                        </div>
+                        <div className="mega-foot-bar">
+                          <span>Kota Flagship &middot; Complimentary Tailoring &amp; Express Dispatch</span>
+                          <a href="/products" onClick={(e) => handleHashLink(e, '/products')}>
+                            View All Pieces &rarr;
+                          </a>
+                        </div>
+                      </div>
+
+                      <div className="mega-feature-grid">
+                        {cat.features.map((feat) => (
+                          <a
+                            key={feat.title}
+                            className="mega-feature"
+                            href={feat.href}
+                            onClick={(e) => handleHashLink(e, feat.href)}
+                          >
+                            <div className="mega-feature-media">
+                              <img src={feat.image} alt={feat.title} loading="lazy" decoding="async" />
+                            </div>
+                            <div className="mega-feature-meta">
+                              <small>{feat.tag}</small>
+                              <strong>{feat.title}</strong>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </li>

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import CoutureProductHero from '@/components/ui/couture-product-hero';
+import { SIZE_CARDS } from '../../data/demoCollections';
 import { useStorefront } from '../../context/StorefrontContext';
 import { storefrontProvider } from '../../services/storefront/storefront.provider';
 import ProductCard from '../../components/ProductCard/ProductCard';
@@ -12,6 +13,12 @@ export default function ProductPage() {
   const product = React.useMemo(
     () => storefrontProvider.getProductByParam(location.search),
     [location.search],
+  );
+
+  const sizeImagesMap = React.useMemo(
+    () =>
+      Object.fromEntries(SIZE_CARDS.map((card) => [card.label, card.image])),
+    [],
   );
 
   React.useEffect(() => {
@@ -51,7 +58,7 @@ export default function ProductPage() {
           <nav className="lpm-crumbs" aria-label="Breadcrumb">
             <Link to="/#runway">Home</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/products">Runway Wardrobe</Link>
+            <Link to="/products">Our Collection</Link>
             <span aria-hidden="true">/</span>
             <strong>{product.title}</strong>
           </nav>
@@ -85,9 +92,11 @@ export default function ProductPage() {
           specifications={product.specifications}
           sellerInfo={product.sellerInfo}
           sizes={product.sizes}
+          sizeImages={sizeImagesMap}
           price={product.price.amount}
           liked={isSaved(product.legacyIndex)}
           onOpenSizeGuide={() => openModal('size-guide')}
+          onOpenLogin={() => openModal('login')}
           onLikeChange={(next) => toggleSaved(product.legacyIndex, next)}
           onAddToCart={({ variant, size, price: chosenPrice }) => {
             const matchedVariant = product.variants.find((v) => v.name === variant.name);
@@ -104,7 +113,7 @@ export default function ProductPage() {
           <div className="wrap">
             <div className="lpm-related-head">
               <div>
-                <div className="kicker">Runway Wardrobe &middot; Paired Pieces</div>
+                <div className="kicker">Our Collection &middot; Paired Pieces</div>
                 <h2 className="sec-title">Complete the Look</h2>
               </div>
               <Link className="lpm-back-link" to="/products">

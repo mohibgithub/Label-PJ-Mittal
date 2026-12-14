@@ -28,7 +28,7 @@ export default function ProductGrid() {
     <section className="sec wardrobe-section" id="collections" data-stagger-group>
       <div className="wrap">
         <div className="col-head wardrobe-head">
-          <h2 className="sec-title reveal">Runway Wardrobe</h2>
+          <h2 className="sec-title reveal">OUR COLLECTION</h2>
           <div className="filter-wrap reveal">
             <div className="filter-bar" role="group" aria-label="Collection filter">
               {collections.map((col) => {

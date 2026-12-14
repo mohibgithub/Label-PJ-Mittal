@@ -2,9 +2,11 @@
 
 :root {
   --color-background: #ffffff;
-  --color-foreground: #16191f;
+  --color-foreground: #35312b;
   --color-muted-foreground: #737b86;
-  --ink: #16191f;
+  --ink: #35312b;
+  --secondary: #35312b;
+  --accent: #aa4e2c;
   --mid: #737b86;
   --dim: #a4adb8;
   --line: #e6ebf0;
@@ -13,7 +15,7 @@
   --rose: #d8a7a0;
   --rose-deep: #b98179;
   --display: 'Clash Display', sans-serif;
-  --mono-wide: Michroma, sans-serif;
+  --mono-wide: 'Ranade', sans-serif;
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
 
